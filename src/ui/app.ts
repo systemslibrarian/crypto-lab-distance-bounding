@@ -370,19 +370,19 @@ export function mount(root: HTMLElement): void {
   let lastSignature = "";
 
   const signature = (): string => JSON.stringify(readControls());
-
   const retire = (): void => {
     if (!lastSignature || signature() === lastSignature) {
-      staleNote.textContent = "";
       return;
     }
     output.innerHTML = verdict(
       "warn",
       "Retired: inputs changed",
-      "The transcript and verdict below were computed from different inputs. Run the session again.",
+      "Run the session again to compute a transcript and verdict for these inputs.",
       "stale",
     );
-    staleNote.textContent = "Inputs changed since the last run.";
+    lastSignature = "";
+    staleNote.textContent =
+      "Inputs changed since the last run. Run the session again.";
   };
 
   const run = (): void => {
@@ -402,16 +402,17 @@ export function mount(root: HTMLElement): void {
       }
       output.innerHTML = render(toConfig(controls), controls.attempts);
       lastSignature = JSON.stringify(controls);
-      staleNote.textContent = "";
+      const title = output.querySelector(
+        '[data-verdict="session"] > strong',
+      )?.textContent;
+      staleNote.textContent = title
+        ? `Session result: ${title}. Full details in Result.`
+        : "";
     } catch (error) {
-      output.innerHTML = verdict(
-        "warn",
-        "Input refused",
-        error instanceof Error ? error.message : String(error),
-        "error",
-      );
+      const reason = error instanceof Error ? error.message : String(error);
+      output.innerHTML = verdict("warn", "Input refused", reason, "error");
       lastSignature = "";
-      staleNote.textContent = "";
+      staleNote.textContent = `Input refused: ${reason}`;
     }
   };
 

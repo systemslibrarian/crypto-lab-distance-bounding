@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 import { boot } from "./gate";
@@ -120,6 +121,33 @@ const rows = async (page: Page): Promise<string[][]> => {
 
 test.beforeEach(async ({ page }) => {
   await boot(page, "dark");
+});
+
+test("the persistent status announces an honest result without moving focus", async ({
+  page,
+}) => {
+  const action = page.getByRole("button", { name: "Run the session" });
+  await page.setViewportSize({ width: 390, height: 900 });
+  const status = page.locator("#stale-note");
+  await expect(status).toHaveAttribute("role", "status");
+  await action.press("Enter");
+  await expect(action).toBeFocused();
+  await expect(status).toContainText("Session result: ACCEPTED");
+  const axe = await new AxeBuilder({ page })
+    .include("#result")
+    .include("#stale-note")
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(axe.violations).toEqual([]);
+  const count = page.locator("#rounds");
+  const original = await count.inputValue();
+  await count.fill("9");
+  await count.fill(original);
+  await expect(status).toContainText("Inputs changed");
+  await expect(page.locator("#result")).toContainText("Retired");
+  await count.fill("");
+  await action.press("Enter");
+  await expect(status).toContainText("Input refused");
 });
 
 test("the displayed threshold equals an independently computed 2R/v + delta_lb", async ({
