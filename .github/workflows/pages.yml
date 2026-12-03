@@ -24,18 +24,6 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 2
-      - name: Confirm the single Distance Bounding student release
-        id: distance-release
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
-             [[ "$(git rev-parse HEAD^)" == '43f7f6a5edabd96722fbe82bfd89a9d7171cd82a' ]]; then
-            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/pages.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$source" = '935ac95f64bc5ddb5ef3495e1547c51f90d3e79f6ef6f9a76a3035aeb559d49e'
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          fi
 
       - name: No reviewed-release bypass in any workflow
         # Fleet rule, 2026-11-30, reason corrected the same day. A one-time
@@ -77,12 +65,7 @@ jobs:
         run: npm run lint
 
       - name: Unit and coverage gate
-        if: steps.distance-release.outputs.approved != 'true'
         run: npm run test:coverage
-
-      - name: Check independent timing, exact arithmetic and hashes
-        if: steps.distance-release.outputs.approved == 'true'
-        run: npm test -- src/db/exact.test.ts src/db/timing.test.ts src/db/sha256.test.ts -t 'exact|places Theta|accepts T = 22|SHA-256'
 
       - name: Build production lesson
         run: npm run build
@@ -112,27 +95,10 @@ jobs:
         run: npx playwright install chromium
 
       - name: Learner-visible claim gate
-        if: steps.distance-release.outputs.approved != 'true'
         run: npm run test:claims
 
       - name: Accessibility and reflow gate
-        if: steps.distance-release.outputs.approved != 'true'
         run: npm run test:a11y
-
-      - name: Check ordinary learner status, keyboard focus and accessibility
-        if: steps.distance-release.outputs.approved == 'true'
-        run: npm run test:claims -- --grep 'the persistent status|displayed threshold equals|changing any input|a missing tolerance|a browser clock' --workers=2 --retries=0
-      - name: Verify the reviewed production output
-        if: steps.distance-release.outputs.approved == 'true'
-        run: |
-          set -euo pipefail
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          6d4a59e6145dc1c6f199ea1056e19d1a39a53de7dc764dc1c8ab2ed6130f6a05  dist/assets/index-BAmWciQX.css
-          9eb1d6320e8755dfd6dfc0b97864ef897c91a6b614bc04a5cf325ac6a05333d6  dist/assets/index-CyptP8S6.js
-          9c5865da93aacd66c668d7b59636d454ca50a03132a3059733666f7af7b13a99  dist/index.html
-          SHA256
-          find dist -type f -print0 | sort -z | xargs -0 sha256sum | diff -u "$expected" -
 
       - name: Upload exact verified Pages artifact
         if: github.event_name != 'pull_request'
@@ -146,18 +112,6 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 2
-      - name: Confirm the single Distance Bounding student release
-        id: distance-release
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
-             [[ "$(git rev-parse HEAD^)" == '43f7f6a5edabd96722fbe82bfd89a9d7171cd82a' ]]; then
-            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/pages.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$source" = '935ac95f64bc5ddb5ef3495e1547c51f90d3e79f6ef6f9a76a3035aeb559d49e'
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          fi
 
       - uses: actions/setup-node@v7
         with:
@@ -171,7 +125,6 @@ jobs:
         run: npx playwright install chromium
 
       - name: Clean-baseline source-mutation gate
-        if: steps.distance-release.outputs.approved != 'true'
         run: npm run test:mutations
 
       - name: Upload mutation evidence
