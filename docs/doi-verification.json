@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:14:23.509747+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.1007/3-540-48285-7_30",
+      "crossrefDoi": "10.1007/3-540-48285-7_30",
+      "title": "Distance-Bounding Protocols",
+      "authors": ["Stefan Brands", "David Chaum"],
+      "year": 1994,
+      "crossrefIssued": {
+        "date-parts": [[null]]
+      },
+      "publisher": "Springer Berlin Heidelberg",
+      "venue": "Advances in Cryptology — EUROCRYPT ’93",
+      "crossrefPages": "344-359",
+      "officialSource": "https://doi.org/10.1007/3-540-48285-7_30",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-48285-7_30",
+      "catalogId": "CL15181",
+      "catalogRowAtCheck": 39583,
+      "editionNote": "EUROCRYPT ’93 extended abstract in the 1994 proceedings edition. The year follows the publisher’s recommended citation, separately from later online archive dates.",
+      "officialMetadataSource": "https://link.springer.com/chapter/10.1007/3-540-48285-7_30",
+      "citation": "Stefan Brands, David Chaum. Distance-Bounding Protocols. Advances in Cryptology — EUROCRYPT ’93, 1994, pp. 344-359."
+    },
+    {
+      "catalogId": "CL18621",
+      "catalogRowAtCheck": 43654,
+      "doi": "10.6028/NIST.FIPS.180-4",
+      "crossrefDoi": "10.6028/nist.fips.180-4",
+      "title": "Secure hash standard",
+      "authors": ["National Institute of Standards and Technology (US)"],
+      "year": "2015",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
+      "note": null
+    }
+  ]
+}

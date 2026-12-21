@@ -1,0 +1,18 @@
+[
+  {
+    "doi": "10.1007/3-540-48285-7_30",
+    "citation": "Stefan Brands, David Chaum. Distance-Bounding Protocols. Advances in Cryptology — EUROCRYPT ’93, 1994, pp. 344-359.",
+    "catalogId": "CL15181",
+    "checkedUtc": "2026-12-21",
+    "label": "Original distance-bounding construction",
+    "note": "The EUROCRYPT ’93 extended abstract in its 1994 proceedings edition."
+  },
+  {
+    "label": "SHA-256 component",
+    "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.180-4",
+    "catalogId": "CL18621",
+    "checkedUtc": "2026-12-21",
+    "note": "The hash-function specification used by the transcript examples."
+  }
+]
