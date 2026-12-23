@@ -35,12 +35,62 @@
         >
       </nav>
     </header>
-    <main id="main"></main>
-    <!-- The end of the page: Further reading and Related demos, written by scripts/reading-sync.mjs
-         (npm run reading:write). Prettier leaves this block as written, so
+    <div class="page-column">
+      <div class="cl-hero">
+        <div class="cl-hero-main">
+          <h1 class="cl-hero-title">Distance bounding</h1>
+          <p class="cl-hero-sub">Why authentication is not proximity</p>
+          <p class="cl-hero-desc">
+            Hancke and Kuhn's 2005 protocol adds a timed rapid-bit exchange so
+            the round trip itself bounds the distance; this lesson runs that
+            protocol on exact rational arithmetic and shows what each attacker
+            can and cannot do to it.
+          </p>
+        </div>
+        <aside class="cl-hero-why" aria-label="Why it matters">
+          <span class="cl-hero-why-label">WHY IT MATTERS</span>
+          <p class="cl-hero-why-text">
+            A verifier can confirm it is talking to the right key holder and
+            still have no idea where that key holder is.
+          </p>
+        </aside>
+      </div>
+
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li>
+            <a class="exhibit-strip-item" href="#session-setup"
+              ><span class="exhibit-strip-num" aria-hidden="true">01</span> Set
+              up a session</a
+            >
+          </li>
+          <li>
+            <a class="exhibit-strip-item" href="#session-result"
+              ><span class="exhibit-strip-num" aria-hidden="true">02</span> What
+              the verifier concluded</a
+            >
+          </li>
+          <li>
+            <a class="exhibit-strip-item" href="#scope"
+              ><span class="exhibit-strip-num" aria-hidden="true">03</span>
+              Scope</a
+            >
+          </li>
+          <li>
+            <a class="exhibit-strip-item" href="#primary-sources"
+              ><span class="exhibit-strip-num" aria-hidden="true">04</span>
+              Primary sources</a
+            >
+          </li>
+        </ol>
+      </nav>
+
+      <main id="main"></main>
+      <!-- The end of the page: Further reading and Related demos, written by scripts/reading-sync.mjs
+         (npm run reading:write), then the verse. Prettier leaves this block as written, so
          npm run reading:check and format:check agree. -->
-    <!-- prettier-ignore -->
-    <div class="page-end">
+      <!-- prettier-ignore -->
+      <div class="page-end">
     <!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">
@@ -74,6 +124,11 @@
   </nav>
 
 <!-- END GENERATED RELATED DEMOS -->
+
+    <footer class="scripture-footer">
+      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+    </footer>
+    </div>
     </div>
 
     <script type="module" src="/src/main.ts"></script>

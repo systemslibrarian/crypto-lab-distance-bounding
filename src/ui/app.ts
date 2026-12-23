@@ -95,10 +95,7 @@ const INITIAL: Controls = {
 
 function shell(): string {
   return `
-<h1>Distance bounding: why authentication is not proximity</h1>
-<p class="lede">A verifier can confirm it is talking to the right key holder and still have no idea where that key holder is. Hancke and Kuhn's 2005 protocol adds a timed rapid-bit exchange so the round trip itself bounds the distance. This lesson runs that protocol on exact rational arithmetic and shows what each attacker can and cannot do to it.</p>
-
-<section class="panel" aria-labelledby="setup-title">
+<section class="panel" id="session-setup" aria-labelledby="setup-title">
   <div class="eyebrow">Set up a session</div>
   <h2 id="setup-title">Parameters</h2>
   <div class="controls">
@@ -127,19 +124,19 @@ function shell(): string {
   </div>
 </section>
 
-<section class="panel" aria-labelledby="result-title">
+<section class="panel" id="session-result" aria-labelledby="result-title">
   <div class="eyebrow">What the verifier concluded</div>
   <h2 id="result-title">Result</h2>
   <div id="result"><p class="note">Press <strong>Run the session</strong>.</p></div>
 </section>
 
-<section class="panel" aria-labelledby="limits-title">
+<section class="panel" id="scope" aria-labelledby="limits-title">
   <div class="eyebrow">Scope</div>
   <h2 id="limits-title">What this lesson does not do</h2>
   <ul id="limits">${LIMITS.map((l) => `<li>${escape(l)}</li>`).join("")}</ul>
 </section>
 
-<section class="panel" aria-labelledby="sources-title">
+<section class="panel" id="primary-sources" aria-labelledby="sources-title">
   <div class="eyebrow">Primary sources</div>
   <h2 id="sources-title">Read, not summarised</h2>
   <ul id="sources">
@@ -152,9 +149,7 @@ function shell(): string {
   </ul>
 </section>
 
-<footer>
-  <p>Every number on this page is computed from exact BigInt rationals. Decimals appear only beside their exact fractions, never instead of them.</p>
-</footer>`;
+<p class="note">Every number on this page is computed from exact BigInt rationals. Decimals appear only beside their exact fractions, never instead of them.</p>`;
 }
 
 function readControls(): Controls {
