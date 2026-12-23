@@ -36,42 +36,45 @@
       </nav>
     </header>
     <main id="main"></main>
+    <!-- The end of the page: Further reading and Related demos, written by scripts/reading-sync.mjs
+         (npm run reading:write). Prettier leaves this block as written, so
+         npm run reading:check and format:check agree. -->
+    <!-- prettier-ignore -->
+    <div class="page-end">
     <!-- BEGIN GENERATED FURTHER READING -->
 
-    <section id="further-reading" aria-labelledby="further-reading-title">
-      <h2 id="further-reading-title">Further reading</h2>
-      <p>
-        Original construction papers and component specifications for the
-        entries named below.
-      </p>
-      <ul>
-        <li>
-          <strong>Original distance-bounding construction.</strong> Stefan
-          Brands, David Chaum. Distance-Bounding Protocols. Advances in
-          Cryptology — EUROCRYPT ’93, 1994, pp. 344-359.
-          <a
-            href="https://doi.org/10.1007/3-540-48285-7_30"
-            target="_blank"
-            rel="noopener noreferrer"
-            >doi:10.1007/3-540-48285-7_30</a
-          >. The EUROCRYPT ’93 extended abstract in its 1994 proceedings
-          edition.
-        </li>
-        <li>
-          <strong>SHA-256 component.</strong> National Institute of Standards
-          and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST,
-          2015.
-          <a
-            href="https://doi.org/10.6028/NIST.FIPS.180-4"
-            target="_blank"
-            rel="noopener noreferrer"
-            >doi:10.6028/NIST.FIPS.180-4</a
-          >. The hash-function specification used by the transcript examples.
-        </li>
-      </ul>
-    </section>
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Original distance-bounding construction.</strong> Stefan Brands, David Chaum. Distance-Bounding Protocols. Advances in Cryptology — EUROCRYPT ’93, 1994, pp. 344-359. <a href="https://doi.org/10.1007/3-540-48285-7_30" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-48285-7_30</a>. The EUROCRYPT ’93 extended abstract in its 1994 proceedings edition.</li>
+      <li><strong>Relay attack on contactless smartcards.</strong> Ziv Kfir, Avishai Wool. Picking Virtual Pockets using Relay Attacks on Contactless Smartcard Systems. First International Conference on Security and Privacy for Emerging Areas in Communications Networks (SecureComm 2005), IEEE, 2005, pp. 47-58. <a href="https://doi.org/10.1109/SECURECOMM.2005.32" target="_blank" rel="noopener noreferrer">doi:10.1109/SECURECOMM.2005.32</a>. Builds a two-device relay, a leech near the victim card and a ghost near the reader, that works whatever security protocol the card runs: the relay that Experiment 2 passes through an ordinary authenticated exchange and Experiment 3 stops on timing.</li>
+      <li><strong>The protocol this lab runs.</strong> Gerhard P. Hancke, Markus G. Kuhn. An RFID Distance Bounding Protocol. First International Conference on Security and Privacy for Emerging Areas in Communications Networks (SecureComm 2005), IEEE, 2005, pp. 67-73. <a href="https://doi.org/10.1109/SECURECOMM.2005.56" target="_blank" rel="noopener noreferrer">doi:10.1109/SECURECOMM.2005.56</a>. Proposes the protocol the rapid-bit experiments here run, a timed challenge-response exchange whose measured round trip bounds the token&#39;s distance, as a countermeasure to relay attacks on contactless tokens, aimed at simple low-power hardware and noisy channels.</li>
+      <li><strong>Fraud terminology and adversary framework.</strong> Gildas Avoine, Muhammed Ali Bingöl, Süleyman Kardaş, Cédric Lauradoux, Benjamin Martin. A Framework for Analyzing RFID Distance Bounding Protocols. Journal of Computer Security 19(2), 2011, pp. 289-317. <a href="https://doi.org/10.3233/JCS-2010-0408" target="_blank" rel="noopener noreferrer">doi:10.3233/JCS-2010-0408</a>. Sets out one terminology for the frauds, the adversary and the prover, the vocabulary this lab uses to keep mafia fraud by an outsider (Experiment 4) apart from distance fraud by the key holder (Experiment 5).</li>
+      <li><strong>Distance bounding on a noisy channel.</strong> Dave Singelée, Bart Preneel. Distance Bounding in Noisy Environments. Security and Privacy in Ad-hoc and Sensor Networks (ESAS 2007), LNCS 4572, Springer, 2007, pp. 101-115. <a href="https://doi.org/10.1007/978-3-540-73275-4_8" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-73275-4_8</a>. Studies distance bounding when noise corrupts the fast bit exchange, the setting of Experiment 6, where the page reports exact honest acceptance and false rejection for a tolerated error count x.</li>
+      <li><strong>Distance-bounding attacks below the protocol.</strong> Jolyon Clulow, Gerhard P. Hancke, Markus G. Kuhn, Tyler Moore. So Near and Yet So Far: Distance-Bounding Attacks in Wireless Networks. Security and Privacy in Ad-Hoc and Sensor Networks (ESAS 2006), LNCS 4357, Springer, 2006, pp. 83-97. <a href="https://doi.org/10.1007/11964254_9" target="_blank" rel="noopener noreferrer">doi:10.1007/11964254_9</a>. Describes distance-bounding attacks in wireless networks, including the early-detect and late-commit physical-layer tricks this lab names but leaves outside its executable model.</li>
+      <li><strong>Distance hijacking.</strong> Cas Cremers, Kasper Bonne Rasmussen, Benedikt Schmidt, Srdjan Čapkun. Distance Hijacking Attacks on Distance Bounding Protocols. 2012 IEEE Symposium on Security and Privacy, IEEE, 2012, pp. 113-127. <a href="https://doi.org/10.1109/SP.2012.17" target="_blank" rel="noopener noreferrer">doi:10.1109/SP.2012.17</a>. Defines distance hijacking, a fourth type of attack beside distance, mafia and terrorist fraud, and shows that many proposed distance-bounding protocols are open to it: the next step after the frauds of Experiments 4 and 5.</li>
+      <li><strong>SHA-256 component.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The hash-function specification used by the transcript examples.</li>
+    </ul>
+  </section>
 
-    <!-- END GENERATED FURTHER READING -->
+<!-- END GENERATED FURTHER READING -->
+
+    <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-exposure-notification/">Exposure Notification</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/">TESLA Broadcast</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-passport-key/">Passport Key</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/">DH MITM</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-mac-race/">MAC Race</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+    </div>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

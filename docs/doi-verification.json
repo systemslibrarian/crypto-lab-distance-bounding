@@ -35,6 +35,105 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
       "note": null
+    },
+    {
+      "doi": "10.1109/SECURECOMM.2005.32",
+      "title": "Picking Virtual Pockets using Relay Attacks on Contactless Smartcard Systems",
+      "authors": ["Ziv Kfir", "Avishai Wool"],
+      "year": 2005,
+      "venue": "First International Conference on Security and Privacy for Emerging Areas in Communications Networks (SecureComm 2005)",
+      "publisher": "IEEE",
+      "pages": "47-58",
+      "catalogId": "CL9819",
+      "citation": "Ziv Kfir, Avishai Wool. Picking Virtual Pockets using Relay Attacks on Contactless Smartcard Systems. First International Conference on Security and Privacy for Emerging Areas in Communications Networks (SecureComm 2005), IEEE, 2005, pp. 47-58.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/securecomm.2005.32",
+      "openalexTitle": "Picking Virtual Pockets using Relay Attacks on Contactless Smartcard",
+      "openalexPublicationDate": "2006-03-22",
+      "editionNote": "OpenAlex carries the title without its last word, Systems, which the Master Catalog row has; DOI, authors, venue and pages agree. OpenAlex dates the proceedings by their 2006 online release; the conference and proceedings are SecureComm 2005, the year the catalog row gives."
+    },
+    {
+      "doi": "10.1109/SECURECOMM.2005.56",
+      "title": "An RFID Distance Bounding Protocol",
+      "authors": ["Gerhard P. Hancke", "Markus G. Kuhn"],
+      "year": 2005,
+      "venue": "First International Conference on Security and Privacy for Emerging Areas in Communications Networks (SecureComm 2005)",
+      "publisher": "IEEE",
+      "pages": "67-73",
+      "citation": "Gerhard P. Hancke, Markus G. Kuhn. An RFID Distance Bounding Protocol. First International Conference on Security and Privacy for Emerging Areas in Communications Networks (SecureComm 2005), IEEE, 2005, pp. 67-73.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/securecomm.2005.56",
+      "openalexPublicationDate": "2006-03-22",
+      "editionNote": "Not in the Master Catalog. OpenAlex dates the proceedings by their 2006 online release; the paper appeared at SecureComm 2005, as the page and README already cite it (Athens, 5-9 September 2005, pp. 67-73)."
+    },
+    {
+      "doi": "10.3233/JCS-2010-0408",
+      "title": "A framework for analyzing RFID distance bounding protocols",
+      "authors": [
+        "Gildas Avoine",
+        "Muhammed Ali Bingöl",
+        "Süleyman Kardaş",
+        "Cédric Lauradoux",
+        "Benjamin Martin"
+      ],
+      "year": 2011,
+      "venue": "Journal of Computer Security, vol. 19, no. 2",
+      "publisher": "IOS Press",
+      "pages": "289-317",
+      "citation": "Gildas Avoine, Muhammed Ali Bingöl, Süleyman Kardaş, Cédric Lauradoux, Benjamin Martin. A Framework for Analyzing RFID Distance Bounding Protocols. Journal of Computer Security 19(2), 2011, pp. 289-317.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.3233/jcs-2010-0408",
+      "editionNote": "Not in the Master Catalog. The 2010 in the DOI string is not the issue year; the README records the same correction."
+    },
+    {
+      "doi": "10.1007/978-3-540-73275-4_8",
+      "title": "Distance Bounding in Noisy Environments",
+      "authors": ["Dave Singelée", "Bart Preneel"],
+      "year": 2007,
+      "venue": "Security and Privacy in Ad-hoc and Sensor Networks (ESAS 2007), LNCS 4572",
+      "publisher": "Springer",
+      "pages": "101-115",
+      "citation": "Dave Singelée, Bart Preneel. Distance Bounding in Noisy Environments. Security and Privacy in Ad-hoc and Sensor Networks (ESAS 2007), LNCS 4572, Springer, 2007, pp. 101-115.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-73275-4_8",
+      "editionNote": "Not in the Master Catalog. OpenAlex has no abstract for this paper; the note stays at the title and the page’s own description of the source."
+    },
+    {
+      "doi": "10.1007/11964254_9",
+      "title": "So Near and Yet So Far: Distance-Bounding Attacks in Wireless Networks",
+      "authors": [
+        "Jolyon Clulow",
+        "Gerhard P. Hancke",
+        "Markus G. Kuhn",
+        "Tyler Moore"
+      ],
+      "year": 2006,
+      "venue": "Security and Privacy in Ad-Hoc and Sensor Networks (ESAS 2006), LNCS 4357",
+      "publisher": "Springer",
+      "pages": "83-97",
+      "citation": "Jolyon Clulow, Gerhard P. Hancke, Markus G. Kuhn, Tyler Moore. So Near and Yet So Far: Distance-Bounding Attacks in Wireless Networks. Security and Privacy in Ad-Hoc and Sensor Networks (ESAS 2006), LNCS 4357, Springer, 2006, pp. 83-97.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11964254_9",
+      "editionNote": "Not in the Master Catalog. OpenAlex has no abstract for this paper; the note stays at the title and the page’s own description of the source."
+    },
+    {
+      "doi": "10.1109/SP.2012.17",
+      "title": "Distance Hijacking Attacks on Distance Bounding Protocols",
+      "authors": [
+        "Cas Cremers",
+        "Kasper Bonne Rasmussen",
+        "Benedikt Schmidt",
+        "Srdjan Čapkun"
+      ],
+      "year": 2012,
+      "venue": "2012 IEEE Symposium on Security and Privacy",
+      "publisher": "IEEE",
+      "pages": "113-127",
+      "catalogId": "CL9895",
+      "citation": "Cas Cremers, Kasper Bonne Rasmussen, Benedikt Schmidt, Srdjan Čapkun. Distance Hijacking Attacks on Distance Bounding Protocols. 2012 IEEE Symposium on Security and Privacy, IEEE, 2012, pp. 113-127.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2012.17",
+      "editionNote": "The Master Catalog row gives 2011; the paper appeared in the proceedings of the 2012 IEEE Symposium on Security and Privacy, the year OpenAlex gives."
     }
   ]
 }

@@ -295,9 +295,29 @@ _"So whether you eat or drink or whatever you do, do it all for the glory of God
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Original distance-bounding construction.** Stefan Brands, David Chaum. Distance-Bounding Protocols. Advances in Cryptology — EUROCRYPT ’93, 1994, pp. 344-359. [doi:10.1007/3-540-48285-7_30](https://doi.org/10.1007/3-540-48285-7_30). The EUROCRYPT ’93 extended abstract in its 1994 proceedings edition.
+- **Relay attack on contactless smartcards.** Ziv Kfir, Avishai Wool. Picking Virtual Pockets using Relay Attacks on Contactless Smartcard Systems. First International Conference on Security and Privacy for Emerging Areas in Communications Networks (SecureComm 2005), IEEE, 2005, pp. 47-58. [doi:10.1109/SECURECOMM.2005.32](https://doi.org/10.1109/SECURECOMM.2005.32). Builds a two-device relay, a leech near the victim card and a ghost near the reader, that works whatever security protocol the card runs: the relay that Experiment 2 passes through an ordinary authenticated exchange and Experiment 3 stops on timing.
+- **The protocol this lab runs.** Gerhard P. Hancke, Markus G. Kuhn. An RFID Distance Bounding Protocol. First International Conference on Security and Privacy for Emerging Areas in Communications Networks (SecureComm 2005), IEEE, 2005, pp. 67-73. [doi:10.1109/SECURECOMM.2005.56](https://doi.org/10.1109/SECURECOMM.2005.56). Proposes the protocol the rapid-bit experiments here run, a timed challenge-response exchange whose measured round trip bounds the token's distance, as a countermeasure to relay attacks on contactless tokens, aimed at simple low-power hardware and noisy channels.
+- **Fraud terminology and adversary framework.** Gildas Avoine, Muhammed Ali Bingöl, Süleyman Kardaş, Cédric Lauradoux, Benjamin Martin. A Framework for Analyzing RFID Distance Bounding Protocols. Journal of Computer Security 19(2), 2011, pp. 289-317. [doi:10.3233/JCS-2010-0408](https://doi.org/10.3233/JCS-2010-0408). Sets out one terminology for the frauds, the adversary and the prover, the vocabulary this lab uses to keep mafia fraud by an outsider (Experiment 4) apart from distance fraud by the key holder (Experiment 5).
+- **Distance bounding on a noisy channel.** Dave Singelée, Bart Preneel. Distance Bounding in Noisy Environments. Security and Privacy in Ad-hoc and Sensor Networks (ESAS 2007), LNCS 4572, Springer, 2007, pp. 101-115. [doi:10.1007/978-3-540-73275-4_8](https://doi.org/10.1007/978-3-540-73275-4_8). Studies distance bounding when noise corrupts the fast bit exchange, the setting of Experiment 6, where the page reports exact honest acceptance and false rejection for a tolerated error count x.
+- **Distance-bounding attacks below the protocol.** Jolyon Clulow, Gerhard P. Hancke, Markus G. Kuhn, Tyler Moore. So Near and Yet So Far: Distance-Bounding Attacks in Wireless Networks. Security and Privacy in Ad-Hoc and Sensor Networks (ESAS 2006), LNCS 4357, Springer, 2006, pp. 83-97. [doi:10.1007/11964254_9](https://doi.org/10.1007/11964254_9). Describes distance-bounding attacks in wireless networks, including the early-detect and late-commit physical-layer tricks this lab names but leaves outside its executable model.
+- **Distance hijacking.** Cas Cremers, Kasper Bonne Rasmussen, Benedikt Schmidt, Srdjan Čapkun. Distance Hijacking Attacks on Distance Bounding Protocols. 2012 IEEE Symposium on Security and Privacy, IEEE, 2012, pp. 113-127. [doi:10.1109/SP.2012.17](https://doi.org/10.1109/SP.2012.17). Defines distance hijacking, a fourth type of attack beside distance, mafia and terrorist fraud, and shows that many proposed distance-bounding protocols are open to it: the next step after the frauds of Experiments 4 and 5.
 - **SHA-256 component.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The hash-function specification used by the transcript examples.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Exposure Notification](https://systemslibrarian.github.io/crypto-lab-exposure-notification/)
+- [TESLA Broadcast](https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/)
+- [Passport Key](https://systemslibrarian.github.io/crypto-lab-passport-key/)
+- [DH MITM](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/)
+- [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/)
+
+<!-- END GENERATED RELATED DEMOS -->
