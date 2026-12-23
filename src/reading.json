@@ -13,7 +13,7 @@
     "doi": "10.1109/SECURECOMM.2005.32",
     "catalogId": "CL9819",
     "checkedUtc": "2026-12-23",
-    "note": "Builds a two-device relay, a leech near the victim card and a ghost near the reader, that works whatever security protocol the card runs: the relay that Experiment 2 passes through an ordinary authenticated exchange and Experiment 3 stops on timing."
+    "note": "Builds a two-device relay, a leech up to 50 cm from the victim card and a ghost up to 50 m from the reader, that works whatever security protocol the card runs: the kind of relay that Experiment 2 passes through an ordinary authenticated exchange and Experiment 3 stops on timing."
   },
   {
     "label": "The protocol this lab runs",
@@ -34,7 +34,7 @@
     "citation": "Dave Singelée, Bart Preneel. Distance Bounding in Noisy Environments. Security and Privacy in Ad-hoc and Sensor Networks (ESAS 2007), LNCS 4572, Springer, 2007, pp. 101-115.",
     "doi": "10.1007/978-3-540-73275-4_8",
     "checkedUtc": "2026-12-23",
-    "note": "Studies distance bounding when noise corrupts the fast bit exchange, the setting of Experiment 6, where the page reports exact honest acceptance and false rejection for a tolerated error count x."
+    "note": "Studies distance bounding in noisy environments, the setting of Experiment 6, where the page reports exact honest acceptance and false rejection for a tolerated error count x."
   },
   {
     "label": "Distance-bounding attacks below the protocol",
