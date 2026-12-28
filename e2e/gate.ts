@@ -170,9 +170,9 @@ export async function boot(
   await expect(page.locator("section.panel")).toHaveCount(4);
   await expect(page.locator("#scenario")).toHaveCount(1);
   await expect(page.locator("#run")).toHaveCount(1);
-  await expect(page.locator('[role="status"][aria-live="polite"]')).toHaveCount(
-    1,
-  );
+  await expect(
+    page.locator('.panel [role="status"][aria-live="polite"]'),
+  ).toHaveCount(1);
   await expect(page.locator("a.skip-link")).toHaveAttribute("href", "#main");
   await assertListSemantics(page);
   await assertHiddenElementsDoNotPaint(

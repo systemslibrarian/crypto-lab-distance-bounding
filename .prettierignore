@@ -5,3 +5,5 @@ playwright-report
 test-results
 package-lock.json
 scripts/reading-sync.mjs
+python
+mutation-evidence-challenge.json

@@ -18,6 +18,8 @@ prover on a noisy channel. Four broken controls are available as switches:
 nonce reuse, predictable challenges, disabled timing, and an invalid
 processing-delay lower bound.
 
+A Python **Challenge** follows. Students predict how often the pre-asking attacker is accepted.
+
 ## The protocol profile
 
 Hancke and Kuhn 2005, §3.1, p. 69, with no variation:
@@ -155,6 +157,29 @@ flips on exactly `n` outcomes. It does not silently replace `eps` by
 `floor(eps * 2^k) / 2^k`. To keep an editable browser input bounded, `d` may be
 at most `2^32`.
 
+## Challenge: How Often Is the Attacker Accepted?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-distance-bounding/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives                                                                             | It must return                                                                   |
+| ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| five attacks, each with the number of rounds, of rounds asked in advance and of tolerated errors | a list of five numbers: how often the verifier accepts the attacker, from 0 to 1 |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then runs every attack in 1,000 sessions with the protocol code of this page. A prediction is right when it lies inside a wide interval around the measured rate.
+
+| Program                                     | Predicted wins   | Why                                                                                         |
+| ------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------- |
+| The worked solution                         | every game       | It adds up the chances of 0, 1, 2 and more errors, round by round.                          |
+| The starter, which returns 0 for everything | none             | Every rate in a game is at least 0.1.                                                       |
+| A program that uses 3/4 in every round      | none             | In every game one attack shows that rounds that were not asked in advance are only guessed. |
+| The best constant for all five              | about 1 in 3,000 | No single number fits five different attacks.                                               |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. A right formula does not lose by bad luck: the interval is a Wilson interval with z = 5 and misses the true rate less than twice in a million attacks.
+
+The rules of the game are in `src/challenge/pre-ask-success.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `distance-bounding-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else. The kit leaves out the timing check, because this attacker is always in time. Its source is in [`python/`](python/), with its own [README](python/README.md).
+
 ## The attacker knowledge boundary
 
 The relay and mafia actors receive a `ProverOracle` — one function answering one
@@ -262,7 +287,7 @@ Node 22, 24 or 26 and newer:
 
 ```sh
 npm ci
-npm run ci              # format, typecheck, lint, coverage, build
+npm run ci              # format, typecheck, lint, Python kit, coverage, build
 npx playwright install chromium
 npm run test:claims     # browser claims, recomputed independently
 npm run test:a11y       # axe, contrast and reflow, pinned dark palette
@@ -277,6 +302,13 @@ is checked against an independent computation rather than against the code that
 produced it. Fifteen source mutations must each build, move the bundle bytes,
 fail one **named** owning assertion as an ordinary test failure, restore byte
 for byte, rebuild to the baseline digest and pass again.
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 16 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 ### Theming
 

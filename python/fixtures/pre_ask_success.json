@@ -1,0 +1,19 @@
+{
+ "about": "Attacks with rates worked out by hand as exact fractions: count the errors in the rounds that were asked in advance (wrong with 1/4) and in the other rounds (wrong with 1/2), and add all the pairs that fit the allowance. The page and the kit both have to reproduce them.",
+ "games": [
+  [
+   {"rounds": 5, "pre_asked": 5, "tolerated_errors": 0, "rate": 0.2373046875, "why": "All rounds asked in advance, no error allowed: (3/4)^5 = 243/1024."},
+   {"rounds": 6, "pre_asked": 0, "tolerated_errors": 2, "rate": 0.34375, "why": "Only guessing: (1 + 6 + 15)/64 = 22/64."},
+   {"rounds": 5, "pre_asked": 2, "tolerated_errors": 2, "rate": 0.6875, "why": "(9x7 + 6x4 + 1x1)/(16x8) = 88/128."},
+   {"rounds": 6, "pre_asked": 3, "tolerated_errors": 2, "rate": 0.59765625, "why": "(27x7 + 27x4 + 9x1)/(64x8) = 306/512."},
+   {"rounds": 8, "pre_asked": 8, "tolerated_errors": 1, "rate": 0.3670806884765625, "why": "(6561 + 8x2187)/65536 = 24057/65536."}
+  ],
+  [
+   {"rounds": 5, "pre_asked": 3, "tolerated_errors": 1, "rate": 0.421875, "why": "(27x3 + 27x1)/(64x4) = 108/256."},
+   {"rounds": 4, "pre_asked": 2, "tolerated_errors": 1, "rate": 0.515625, "why": "(9x3 + 6x1)/(16x4) = 33/64."},
+   {"rounds": 6, "pre_asked": 4, "tolerated_errors": 3, "rate": 0.908203125, "why": "(81x4 + 108x4 + 54x3 + 12x1)/(256x4) = 930/1024."},
+   {"rounds": 7, "pre_asked": 4, "tolerated_errors": 2, "rate": 0.51416015625, "why": "(81x7 + 108x4 + 54x1)/(256x8) = 1053/2048."},
+   {"rounds": 6, "pre_asked": 2, "tolerated_errors": 2, "rate": 0.5078125, "why": "(9x11 + 6x5 + 1x1)/(16x16) = 130/256."}
+  ]
+ ]
+}

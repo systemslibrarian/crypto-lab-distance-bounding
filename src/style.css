@@ -386,17 +386,19 @@ main > .panel {
   scroll-margin-top: 1rem;
 }
 
-h2 {
+/* The Challenge panel brings its own headings, controls, tables and disclosures, so the rules
+   for a bare element leave it out. */
+h2:not(:where(#challenge *)) {
   margin: 0 0 0.4rem;
   font-size: clamp(1.1rem, 2.6vw, 1.4rem);
 }
 
-h3 {
+h3:not(:where(#challenge *)) {
   margin: 1rem 0 0.3rem;
   font-size: 1rem;
 }
 
-p {
+p:not(:where(#challenge *)) {
   margin: 0 0 0.7rem;
 }
 
@@ -434,13 +436,13 @@ p {
   min-width: 0;
 }
 
-label {
+label:not(:where(#challenge *)) {
   color: var(--ink-dim);
   font-size: 0.82rem;
 }
 
-input,
-select {
+input:not(:where(#challenge *)),
+select:not(:where(#challenge *)) {
   border: 1px solid var(--control-line);
   border-radius: 8px;
   background: var(--panel-2);
@@ -454,13 +456,13 @@ select {
   min-height: 2.5rem;
 }
 
-input[type="checkbox"] {
+input[type="checkbox"]:not(:where(#challenge *)) {
   width: auto;
   min-height: 1.25rem;
   accent-color: var(--accent);
 }
 
-button {
+button:not(:where(#challenge *)) {
   border: 1px solid var(--accent);
   border-radius: 8px;
   background: var(--panel-2);
@@ -477,7 +479,7 @@ button.primary {
   color: var(--bg);
 }
 
-button:hover {
+button:hover:not(:where(#challenge *)) {
   border-color: var(--focus);
 }
 
@@ -530,22 +532,22 @@ button:hover {
   border-radius: 10px;
 }
 
-table {
+table:not(:where(#challenge *)) {
   border-collapse: collapse;
   width: 100%;
   font-family: var(--mono);
   font-size: 0.85rem;
 }
 
-th,
-td {
+th:not(:where(#challenge *)),
+td:not(:where(#challenge *)) {
   border-bottom: 1px solid var(--line);
   padding: 0.45rem 0.6rem;
   text-align: left;
   white-space: nowrap;
 }
 
-th {
+th:not(:where(#challenge *)) {
   background: var(--panel-2);
   color: var(--ink-dim);
   font-size: 0.74rem;
@@ -553,7 +555,7 @@ th {
   text-transform: uppercase;
 }
 
-tbody tr:last-child td {
+tbody tr:last-child td:not(:where(#challenge *)) {
   border-bottom: 0;
 }
 
@@ -606,7 +608,7 @@ tbody tr:last-child td {
   opacity: 1;
 }
 
-details {
+details:not(:where(#challenge *)) {
   margin: 0.5rem 0;
   border: 1px solid var(--control-line);
   border-radius: 10px;
@@ -614,21 +616,21 @@ details {
   padding: 0.5rem 0.7rem;
 }
 
-summary {
+summary:not(:where(#challenge *)) {
   cursor: pointer;
   font-weight: 700;
 }
 
-details ul {
+details ul:not(:where(#challenge *)) {
   margin: 0.5rem 0 0.2rem;
   padding-left: 1.1rem;
 }
 
-details li {
+details li:not(:where(#challenge *)) {
   margin-bottom: 0.3rem;
 }
 
-code {
+code:not(:where(#challenge *)) {
   font-family: var(--mono);
   font-size: 0.9em;
 }
@@ -668,15 +670,15 @@ a {
     overflow-x: visible;
   }
 
-  table,
-  tbody,
-  tr,
-  td {
+  table:not(:where(#challenge *)),
+  tbody:not(:where(#challenge *)),
+  tr:not(:where(#challenge *)),
+  td:not(:where(#challenge *)) {
     display: block;
     width: 100%;
   }
 
-  thead {
+  thead:not(:where(#challenge *)) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -684,16 +686,16 @@ a {
     clip-path: inset(50%);
   }
 
-  tr {
+  tr:not(:where(#challenge *)) {
     border-bottom: 1px solid var(--line);
     padding: 0.35rem 0;
   }
 
-  tr:last-child {
+  tr:last-child:not(:where(#challenge *)) {
     border-bottom: 0;
   }
 
-  td {
+  td:not(:where(#challenge *)) {
     display: grid;
     grid-template-columns: 8.5rem 1fr;
     gap: 0.5rem;
@@ -702,7 +704,7 @@ a {
     overflow-wrap: anywhere;
   }
 
-  td::before {
+  td:not(:where(#challenge *))::before {
     content: attr(data-label);
     color: var(--ink-dim);
     font-size: 0.74rem;
@@ -715,8 +717,8 @@ a {
     grid-template-columns: 1fr;
   }
 
-  th,
-  td {
+  th:not(:where(#challenge *)),
+  td:not(:where(#challenge *)) {
     padding: 0.4rem 0.45rem;
   }
 }
@@ -730,6 +732,65 @@ a {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* The Challenge. The shared panel brings its own stylesheet and reads the --student-* names;
+   they point at this lab's own colours. */
+.cl-hero + .challenge-callout {
+  margin: var(--gap) 0;
+  border: 1px solid var(--accent);
+  background: var(--panel);
+}
+.cl-hero + .challenge-callout a {
+  color: var(--accent);
+  font-weight: 700;
+}
+#challenge {
+  --student-accent: var(--accent);
+  --student-accent-hover: #6be4cf;
+  --student-accent-ink: var(--bg);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--panel-2);
+  --student-surface: var(--panel);
+  --student-surface-2: var(--panel-2);
+  --student-surface-3: #17302a;
+  --student-border: var(--control-line);
+  --student-border-strong: #9cc4bc;
+  --student-text: var(--ink);
+  --student-text-dim: #cfe9e2;
+  --student-text-muted: var(--ink-dim);
+  --student-neutral: var(--ink-dim);
+  --student-neutral-bg: var(--panel-2);
+  --student-ok: var(--ok);
+  --student-ok-bg: var(--ok-ink);
+  --student-ok-ink: var(--ink);
+  --student-warning: var(--warn);
+  --student-warning-bg: #2f2408;
+  --student-alarm: var(--bad);
+  --student-alarm-bg: var(--bad-ink);
+  --student-alarm-ink: var(--ink);
+  --student-mono: ui-monospace, Menlo, Consolas, monospace;
+  --student-display: system-ui, Arial, sans-serif;
+  scroll-margin-top: 5rem;
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--control-line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+#challenge details {
+  padding: 0.8rem 1rem;
+}
+#challenge #student-trace {
+  max-height: 20rem;
+  overflow-y: auto;
+}
+/* This lab removes the browser's margins everywhere. The panel's text needs them back. */
+:where(#challenge) :is(h3, h4, p, ul, ol, dl, pre) {
+  margin: revert;
+}
+:where(#challenge) :is(ul, ol) {
+  padding: revert;
 }
 
 /* ---- the end of the page: Further reading, Related demos, the verse ---- */

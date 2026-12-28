@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-28T01:09:48.470Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "7e1a1680d6015526271a90f00e4c800e070e430f73a7bb367caed08f72d4cc3c",
+  "baselineArtifactSha256": "bba5367eca24106ca8cfd99e554973886f76d4ca9c82f76b2729976f66125cbf",
+  "restoredArtifactSha256": "bba5367eca24106ca8cfd99e554973886f76d4ca9c82f76b2729976f66125cbf",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "c197c1bd492ae219475e00ac4c5e7a6afc7483730c28c6b7a89a3b45524c9eeb",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/pre-ask-success.ts",
+      "artifactSha256": "26a2c72ed14d43ae40dbfb54c2fa3db4ca737ee08d1c52071d20786d5733bad0",
+      "failedTest": "lets the interval decide"
+    },
+    {
+      "name": "the attacker asks about every round",
+      "file": "src/challenge/pre-ask-success.ts",
+      "artifactSha256": "b27df5c668a4da60717a846a35a960fb970489814a736f37f942330edb7094f8",
+      "failedTest": "reproduces every attack that was worked out by hand, with real sessions"
+    },
+    {
+      "name": "no error is tolerated",
+      "file": "src/challenge/pre-ask-success.ts",
+      "artifactSha256": "f57177322deb72613d169325ee31d5fb9b63d54f13e172f77201f33752e1a52e",
+      "failedTest": "reproduces every attack that was worked out by hand, with real sessions"
+    },
+    {
+      "name": "the attacker always answers with a guess",
+      "file": "src/challenge/pre-ask-success.ts",
+      "artifactSha256": "78d6d5da341c95d76ac68278ad0dc050b502897cb5e45c9156a94bf3942ce611",
+      "failedTest": "reproduces every attack that was worked out by hand, with real sessions"
+    }
+  ],
+  "allKilled": true
+}
