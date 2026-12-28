@@ -563,7 +563,9 @@ test("repeated fresh-nonce attempts compound, and a reused nonce withholds them"
     reuse: false,
   });
   await page.locator("#run").click();
-  const shown = (await page.locator("p[data-repeated]").textContent()) ?? "";
+  const shown =
+    (await page.locator("[data-repeated]:not(#challenge *)").textContent()) ??
+    "";
   // 1 - (1 - 24057/65536)^4, recomputed here.
   const pn = 24057n;
   const pd = 65536n;
@@ -574,7 +576,9 @@ test("repeated fresh-nonce attempts compound, and a reused nonce withholds them"
 
   await setControls(page, { reuse: true });
   await page.locator("#run").click();
-  await expect(page.locator("p[data-repeated]")).toHaveCount(0);
+  await expect(page.locator("[data-repeated]:not(#challenge *)")).toHaveCount(
+    0,
+  );
   await expect(page.locator("[data-repeated-withheld]")).toContainText(
     "does not apply",
   );
