@@ -34,7 +34,7 @@ const LAB = {
     },
     {
       body: "return ['0.25', 0.5, 0.5, 0.5, 0.5]",
-      says: /Item 1 of your list is not a number/,
+      says: /Item 0 of your list is not a number/,
     },
   ],
 };
