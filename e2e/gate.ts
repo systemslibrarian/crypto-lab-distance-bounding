@@ -460,13 +460,20 @@ export async function scan(page: Page, label: string): Promise<void> {
   );
   softExpect(violations, `axe violations in state: ${label}`, []);
 
-  const incomplete = [...wcag.incomplete, ...landmarks.incomplete].map(
-    (result) => ({
+  // axe cannot measure the text of a select or a one-character icon, and the
+  // Challenge panel has both. The arithmetic contrast check below measures them.
+  const measuredBelow = (id: string, target: string): boolean =>
+    id === "color-contrast" && target.startsWith("#student-");
+  const incomplete = [...wcag.incomplete, ...landmarks.incomplete]
+    .map((result) => ({
       state: label,
       id: result.id,
-      nodes: result.nodes.map((node) => node.target.join(" ")).slice(0, 8),
-    }),
-  );
+      nodes: result.nodes
+        .map((node) => node.target.join(" "))
+        .filter((target) => !measuredBelow(result.id, target))
+        .slice(0, 8),
+    }))
+    .filter((result) => result.nodes.length > 0);
   softExpect(
     incomplete,
     `unexplained axe incomplete results in state: ${label}`,
